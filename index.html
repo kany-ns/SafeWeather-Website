@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeWeather - Weather Alert System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ms">Bahasa Malaysia</option>
+                </select>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="guest.html">Weather</a>
+                    <a href="weather-gallery.html">Gallery</a>
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+            
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="title-en">Real-Time Weather Alerts for Your Safety</h2>
+            <h2 class="title-ms hidden">Peringatan Cuaca Masa Nyata untuk Keselamatan Anda</h2>
+            
+            <p class="desc-en">Get instant weather warnings, submit weather reports, and stay safe with our interactive weather platform.</p>
+            <p class="desc-ms hidden">Dapatkan amaran cuaca segera, hantar laporan cuaca, dan kekal selamat dengan platform cuaca interaktif kami.</p>
+            
+            <div class="hero-buttons">
+                <a href="guest.html" class="btn-primary">View Weather Now</a>
+                <a href="register.html" class="btn-secondary">Create Free Account</a>
+            </div>
+        </div>
+        
+        <div class="hero-weather">
+            <div class="weather-card">
+                <div class="weather-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="current-location">Loading...</span>
+                </div>
+                <div class="weather-temp">
+                    <span id="current-temp">--</span>°C
+                </div>
+                <div class="weather-condition" id="current-condition">
+                    <i class="fas fa-sun"></i>
+                    <span>Loading...</span>
+                </div>
+                <div class="weather-haze" id="haze-index">
+                    Haze Index: <span>--</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose SafeWeather?</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fas fa-user-shield"></i>
+                <h3>Role-Based Access</h3>
+                <p>Different dashboards for Guests, Users, and Administrators.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h3>Live Weather Data</h3>
+                <p>Real-time weather information with haze and air quality indexes.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Weather Reports</h3>
+                <p>Submit and view weather reports from other users.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-crown"></i>
+                <h3>Freemium Model</h3>
+                <p>Free basic features with premium upgrades available.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+        
+        <div class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <h3>SafeWeather Assistant</h3>
+                <button class="chatbot-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages">
+                <div class="chatbot-message bot">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" placeholder="Type your question..." id="chatbot-input">
+                <button id="send-chat">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SafeWeather</h3>
+                <p>Weather safety platform for everyone.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="guest.html">Weather</a>
+                <a href="weather-gallery.html">Gallery</a>
+                <a href="premium.html">Go Premium</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>support@safeweather.com</p>
+                <p>+60 12-345 6789</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2026</span> SafeWeather. All rights reserved.</p>
+            <button class="print-btn" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Page
+            </button>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/weather.js"></script>
+    <script>
+        // Set current year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Load weather data on homepage
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadWeatherData === 'function') {
+                loadWeatherData('Kuala Lumpur');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather Admin</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu">
+                    <span class="user-name">
+                        <i class="fas fa-user-shield"></i>
+                        Administrator
+                    </span>
+                    <div class="user-dropdown">
+                        <a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="#users"><i class="fas fa-users"></i> Manage Users</a>
+                        <a href="#reports"><i class="fas fa-file-alt"></i> Review Reports</a>
+                        <a href="#settings"><i class="fas fa-cog"></i> System Settings</a>
+                        <hr>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Administrator</h3>
+                <p class="user-email" id="admin-email">admin@demo.com</p>
+                <span class="user-badge admin">Admin</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#users">
+                    <i class="fas fa-users"></i> User Management
+                </a>
+                <a href="#reports">
+                    <i class="fas fa-file-alt"></i> Report Review
+                </a>
+                <a href="#analytics">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a href="#system">
+                    <i class="fas fa-cog"></i> System Settings
+                </a>
+                <a href="#logs">
+                    <i class="fas fa-clipboard-list"></i> Audit Logs
+                </a>
+            </nav>
+            
+            <div class="sidebar-stats">
+                <h4>Quick Stats</h4>
+                <div class="stat-item">
+                    <span>Total Users</span>
+                    <span class="stat-value">127</span>
+                </div>
+                <div class="stat-item">
+                    <span>Pending Reports</span>
+                    <span class="stat-value">12</span>
+                </div>
+                <div class="stat-item">
+                    <span>Premium Users</span>
+                    <span class="stat-value">45</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <h2>Administrator Dashboard</h2>
+                <p>Manage users, review reports, and monitor system activities</p>
+            </div>
+            
+            <!-- Admin Stats Cards -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-users"></i> User Statistics</h3>
+                    <div class="admin-stats">
+                        <div class="admin-stat">
+                            <div class="stat-number">127</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="admin-stat">
+                            <div class="stat-number">45</div>
+                            <div class="stat-label">Premium Users</div>
+                        </div>
+                        <div class="admin-stat">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">New Today</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-file-alt"></i> Report Status</h3>
+                    <div class="report-stats">
+                        <div class="report-stat pending">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                        <div class="report-stat approved">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <div class="stat-number">89</div>
+                                <div class="stat-label">Approved</div>
+                            </div>
+                        </div>
+                        <div class="report-stat rejected">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <div class="stat-number">5</div>
+                                <div class="stat-label">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> System Health</h3>
+                    <div class="system-health">
+                        <div class="health-item good">
+                            <i class="fas fa-server"></i>
+                            <div>
+                                <div>API Status</div>
+                                <div class="health-status">Operational</div>
+                            </div>
+                        </div>
+                        <div class="health-item good">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <div>Database</div>
+                                <div class="health-status">Healthy</div>
+                            </div>
+                        </div>
+                        <div class="health-item warning">
+                            <i class="fas fa-hdd"></i>
+                            <div>
+                                <div>Storage</div>
+                                <div class="health-status">85% Used</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pending Reports Table -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-clock"></i> Pending Reports for Review</h3>
+                    <button class="btn-small" id="refresh-reports">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Location</th>
+                                <th>Condition</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-reports-table">
+                            <!-- Reports loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- User Management -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-users"></i> Recent User Activity</h3>
+                    <a href="#users" class="btn-small">View All Users</a>
+                </div>
+                
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Plan</th>
+                                <th>Last Active</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table">
+                            <!-- Users loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- System Actions -->
+            <div class="dashboard-section">
+                <h3><i class="fas fa-cogs"></i> Quick System Actions</h3>
+                <div class="system-actions">
+                    <button class="btn-action">
+                        <i class="fas fa-bell"></i> Send System Alert
+                    </button>
+                    <button class="btn-action">
+                        <i class="fas fa-file-export"></i> Export Data
+                    </button>
+                    <button class="btn-action">
+                        <i class="fas fa-backup"></i> Backup Database
+                    </button>
+                    <button class="btn-action">
+                        <i class="fas fa-chart-bar"></i> Generate Reports
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check if user is admin
+        if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('userRole') !== 'admin') {
+            alert('Access denied! Admin privileges required.');
+            window.location.href = 'login.html';
+        }
+        
+        // Display admin email
+        document.getElementById('admin-email').textContent = localStorage.getItem('userEmail') || 'admin@demo.com';
+        
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+        
+        // Load pending reports
+        function loadPendingReports() {
+            const reports = [
+                { id: 1001, user: 'ali@email.com', location: 'Kuala Lumpur', condition: 'Heavy Rain', submitted: '2 hours ago' },
+                { id: 1002, user: 'siti@email.com', location: 'Penang', condition: 'Haze', submitted: '4 hours ago' },
+                { id: 1003, user: 'ahmad@email.com', location: 'Johor Bahru', condition: 'Thunderstorm', submitted: '1 day ago' },
+                { id: 1004, user: 'mei@email.com', location: 'Kota Kinabalu', condition: 'Flood', submitted: '2 days ago' }
+            ];
+            
+            const tbody = document.getElementById('pending-reports-table');
+            tbody.innerHTML = '';
+            
+            reports.forEach(report => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${report.id}</td>
+                    <td>${report.user}</td>
+                    <td>${report.location}</td>
+                    <td><span class="condition-badge">${report.condition}</span></td>
+                    <td>${report.submitted}</td>
+                    <td>
+                        <button class="btn-icon-small approve" title="Approve">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn-icon-small reject" title="Reject">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button class="btn-icon-small view" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Load user activity
+        function loadUserActivity() {
+            const users = [
+                { id: 'U001', name: 'Ali Ahmad', email: 'ali@email.com', plan: 'Premium', lastActive: '10 min ago', status: 'active' },
+                { id: 'U002', name: 'Siti Sarah', email: 'siti@email.com', plan: 'Free', lastActive: '1 hour ago', status: 'active' },
+                { id: 'U003', name: 'Ahmad Lee', email: 'ahmad@email.com', plan: 'Premium', lastActive: '2 hours ago', status: 'inactive' },
+                { id: 'U004', name: 'Mei Ling', email: 'mei@email.com', plan: 'Free', lastActive: '1 day ago', status: 'active' }
+            ];
+            
+            const tbody = document.getElementById('users-table');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="plan-badge ${user.plan.toLowerCase()}">${user.plan}</span></td>
+                    <td>${user.lastActive}</td>
+                    <td><span class="status-badge ${user.status}">${user.status}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPendingReports();
+            loadUserActivity();
+            
+            // Refresh button
+            document.getElementById('refresh-reports').addEventListener('click', function() {
+                loadPendingReports();
+                loadUserActivity();
+                alert('Data refreshed!');
+            });
+            
+            // Add some CSS for admin badges
+            const style = document.createElement('style');
+            style.textContent = `
+                .btn-icon-small {
+                    padding: 4px 8px;
+                    margin: 0 2px;
+                    font-size: 0.9rem;
+                }
+                
+                .btn-icon-small.approve {
+                    color: #2ecc71;
+                }
+                
+                .btn-icon-small.reject {
+                    color: #e74c3c;
+                }
+                
+                .btn-icon-small.view {
+                    color: #3498db;
+                }
+                
+                .plan-badge {
+                    padding: 2px 8px;
+                    border-radius: 10px;
+                    font-size: 0.8rem;
+                }
+                
+                .plan-badge.premium {
+                    background-color: #fff3cd;
+                    color: #856404;
+                }
+                
+                .plan-badge.free {
+                    background-color: #d4edda;
+                    color: #155724;
+                }
+                
+                .status-badge.active {
+                    color: #2ecc71;
+                }
+                
+                .status-badge.inactive {
+                    color: #95a5a6;
+                }
+                
+                .report-stat {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 10px;
+                }
+                
+                .report-stat i {
+                    font-size: 1.5rem;
+                }
+                
+                .report-stat.pending i {
+                    color: #f39c12;
+                }
+                
+                .report-stat.approved i {
+                    color: #2ecc71;
+                }
+                
+                .report-stat.rejected i {
+                    color: #e74c3c;
+                }
+                
+                .health-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 10px;
+                    padding: 8px;
+                    border-radius: 6px;
+                    background-color: #f8f9fa;
+                }
+                
+                .health-item.good {
+                    border-left: 4px solid #2ecc71;
+                }
+                
+                .health-item.warning {
+                    border-left: 4px solid #f39c12;
+                }
+                
+                .health-status {
+                    font-weight: bold;
+                }
+                
+                .system-actions {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    margin-top: 1rem;
+                }
+                
+                .system-actions button {
+                    flex: 1;
+                    min-width: 200px;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

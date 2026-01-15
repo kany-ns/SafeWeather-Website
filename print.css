@@ -1,0 +1,135 @@
+/* Print Styles for SafeWeather */
+@media print {
+    /* Hide unnecessary elements */
+    .navbar,
+    .chatbot-container,
+    .btn-action,
+    .print-btn,
+    .sidebar,
+    .premium-card,
+    .action-buttons,
+    footer .print-btn,
+    .chatbot-toggle,
+    .theme-toggle,
+    #language-select {
+        display: none !important;
+    }
+    
+    /* Reset backgrounds and colors */
+    body {
+        background-color: white !important;
+        color: black !important;
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+    
+    /* Ensure content uses full width */
+    .dashboard-main,
+    .report-container,
+    .premium-container,
+    .auth-container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+    
+    /* Improve table printing */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 10pt;
+    }
+    
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    
+    th {
+        background-color: #f2f2f2 !important;
+        color: black !important;
+    }
+    
+    /* Remove shadows and backgrounds */
+    .dashboard-card,
+    .feature-card,
+    .weather-card,
+    .auth-card,
+    .report-form-container,
+    .preview-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        background-color: white !important;
+        color: black !important;
+        margin-bottom: 15px;
+    }
+    
+    /* Ensure text is black */
+    h1, h2, h3, h4, h5, h6, p, span, div, td, th {
+        color: black !important;
+    }
+    
+    /* Remove background images */
+    body.weather-bg-sunny,
+    body.weather-bg-rainy,
+    body.weather-bg-cloudy,
+    body.weather-bg-haze {
+        background: white !important;
+    }
+    
+    /* Add page breaks where appropriate */
+    .dashboard-section,
+    .premium-card,
+    .pricing-cards {
+        page-break-inside: avoid;
+    }
+    
+    /* Print URLs after links */
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #666;
+    }
+    
+    /* Don't print URLs for certain links */
+    a[href^="#"]::after,
+    a[href^="javascript"]::after {
+        content: "";
+    }
+    
+    /* Print footer info */
+    footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: white !important;
+        color: black !important;
+        border-top: 1px solid #000;
+        padding: 10px 0;
+    }
+    
+    footer a {
+        color: black !important;
+        text-decoration: underline;
+    }
+    
+    /* Print header with title and date */
+    @page {
+        margin: 2cm;
+        @top-center {
+            content: "SafeWeather Report - " string(doc-title);
+            font-size: 10pt;
+        }
+        @bottom-center {
+            content: "Page " counter(page) " of " counter(pages);
+            font-size: 9pt;
+        }
+    }
+    
+    /* Set document title for print */
+    .print-title {
+        string-set: doc-title content();
+    }
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Gallery - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .gallery-content {
+            padding: 1.5rem;
+        }
+        
+        .gallery-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .gallery-condition {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .gallery-description {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .gallery-empty {
+            text-align: center;
+            padding: 4rem;
+            grid-column: 1 / -1;
+        }
+        
+        .gallery-empty i {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .load-more {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>Weather Gallery</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="guest.html">Weather</a>
+                    <a href="weather-gallery.html" class="active">Gallery</a>
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="gallery-container">
+        <div class="gallery-header">
+            <h1><i class="fas fa-images"></i> Weather Reports Gallery</h1>
+            <p>View weather reports submitted by SafeWeather users from around Malaysia</p>
+        </div>
+        
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Reports</button>
+            <button class="filter-btn" data-filter="rain">Rain</button>
+            <button class="filter-btn" data-filter="haze">Haze</button>
+            <button class="filter-btn" data-filter="sunny">Sunny</button>
+            <button class="filter-btn" data-filter="storm">Storm</button>
+            <button class="filter-btn" data-filter="approved">Approved</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+        
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Reports will be loaded here -->
+        </div>
+        
+        <div class="load-more">
+            <button class="btn-primary" id="load-more-btn">
+                <i class="fas fa-sync-alt"></i> Load More Reports
+            </button>
+        </div>
+        
+        <div class="guest-note">
+            <div class="note-card">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <h3>Want to contribute?</h3>
+                    <p>Login or register to submit your own weather reports and help build this community resource.</p>
+                    <div class="note-actions">
+                        <a href="login.html" class="btn-small">Login</a>
+                        <a href="register.html" class="btn-small btn-secondary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script>
+        // Sample weather reports data
+        const sampleReports = [
+            {
+                id: 1,
+                location: 'Kuala Lumpur',
+                condition: 'Heavy Rain',
+                description: 'Torrential downpour causing flash floods in several areas. Avoid low-lying roads.',
+                date: '2024-03-15',
+                severity: 'high',
+                status: 'approved',
+                icon: 'fa-cloud-rain'
+            },
+            {
+                id: 2,
+                location: 'Penang',
+                condition: 'Haze',
+                description: 'Moderate haze with API reading of 85. Reduced visibility on highways.',
+                date: '2024-03-14',
+                severity: 'medium',
+                status: 'approved',
+                icon: 'fa-smog'
+            },
+            {
+                id: 3,
+                location: 'Johor Bahru',
+                condition: 'Sunny',
+                description: 'Clear skies with high UV index. Remember to stay hydrated and use sunscreen.',
+                date: '2024-03-13',
+                severity: 'low',
+                status: 'approved',
+                icon: 'fa-sun'
+            },
+            {
+                id: 4,
+                location: 'Kota Kinabalu',
+                condition: 'Thunderstorm',
+                description: 'Severe thunderstorms with lightning. Power outages reported in some areas.',
+                date: '2024-03-12',
+                severity: 'high',
+                status: 'pending',
+                icon: 'fa-bolt'
+            },
+            {
+                id: 5,
+                location: 'Klang Valley',
+                condition: 'Light Rain',
+                description: 'Intermittent light showers throughout the day. Traffic moving slowly.',
+                date: '2024-03-11',
+                severity: 'low',
+                status: 'approved',
+                icon: 'fa-cloud-rain'
+            },
+            {
+                id: 6,
+                location: 'Cameron Highlands',
+                condition: 'Fog',
+                description: 'Dense fog reducing visibility to less than 50 meters. Drive with extreme caution.',
+                date: '2024-03-10',
+                severity: 'medium',
+                status: 'approved',
+                icon: 'fa-smog'
+            }
+        ];
+        
+        let currentFilter = 'all';
+        let visibleCount = 4;
+        
+        // Initialize gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGalleryItems();
+            
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Apply filter
+                    currentFilter = this.getAttribute('data-filter');
+                    visibleCount = 4; // Reset visible count
+                    loadGalleryItems();
+                });
+            });
+            
+            // Load more button
+            document.getElementById('load-more-btn').addEventListener('click', function() {
+                visibleCount += 2;
+                loadGalleryItems();
+            });
+        });
+        
+        function loadGalleryItems() {
+            const galleryGrid = document.getElementById('gallery-grid');
+            
+            // Filter reports
+            let filteredReports = sampleReports;
+            if (currentFilter !== 'all') {
+                filteredReports = sampleReports.filter(report => {
+                    if (currentFilter === 'approved' || currentFilter === 'pending') {
+                        return report.status === currentFilter;
+                    }
+                    return report.condition.toLowerCase().includes(currentFilter);
+                });
+            }
+            
+            // Limit visible items
+            const visibleReports = filteredReports.slice(0, visibleCount);
+            
+            // Clear and reload
+            galleryGrid.innerHTML = '';
+            
+            if (visibleReports.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div class="gallery-empty">
+                        <i class="fas fa-cloud"></i>
+                        <h3>No reports found</h3>
+                        <p>Try selecting a different filter or check back later.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Add report items
+            visibleReports.forEach(report => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <div class="gallery-image">
+                        <i class="fas ${report.icon}"></i>
+                    </div>
+                    <div class="gallery-content">
+                        <div class="gallery-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${report.location}</span>
+                        </div>
+                        <div class="gallery-condition">${report.condition}</div>
+                        <div class="gallery-description">${report.description}</div>
+                        <div class="gallery-meta">
+                            <span>${report.date}</span>
+                            <span class="severity-${report.severity}">${report.severity.toUpperCase()}</span>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.appendChild(item);
+            });
+            
+            // Show/hide load more button
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            if (visibleReports.length >= filteredReports.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        // Add some CSS for severity colors
+        const style = document.createElement('style');
+        style.textContent = `
+            .severity-low { color: var(--secondary-color); }
+            .severity-medium { color: var(--warning-color); }
+            .severity-high { color: var(--danger-color); }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

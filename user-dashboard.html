@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather Dashboard</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu">
+                    <span class="user-name">
+                        <i class="fas fa-user-circle"></i>
+                        User Account
+                    </span>
+                    <div class="user-dropdown">
+                        <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="report-weather.html"><i class="fas fa-cloud-rain"></i> Report Weather</a>
+                        <a href="weather-gallery.html"><i class="fas fa-images"></i> Gallery</a>
+                        <a href="premium.html"><i class="fas fa-crown"></i> Go Premium</a>
+                        <hr>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3>User Account</h3>
+                <p class="user-email" id="user-email">user@demo.com</p>
+                <span class="user-badge">Free Account</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="user-dashboard.html" class="active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="report-weather.html">
+                    <i class="fas fa-cloud-rain"></i> Report Weather
+                </a>
+                <a href="weather-gallery.html">
+                    <i class="fas fa-images"></i> Weather Gallery
+                </a>
+                <a href="#">
+                    <i class="fas fa-history"></i> Report History
+                </a>
+                <a href="premium.html">
+                    <i class="fas fa-crown"></i> Upgrade to Premium
+                </a>
+                <a href="#">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            
+            <div class="sidebar-weather">
+                <h4>Current Weather</h4>
+                <div id="sidebar-weather">
+                    Loading...
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <h2>Welcome back, User!</h2>
+                <p>Here's your weather dashboard with latest updates.</p>
+            </div>
+            
+            <!-- Weather Cards -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card weather-card-large">
+                    <h3><i class="fas fa-temperature-high"></i> Current Weather</h3>
+                    <div class="current-weather" id="current-weather">
+                        Loading weather data...
+                    </div>
+                    <button class="btn-small" onclick="refreshWeather()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Weather Alerts</h3>
+                    <div class="alerts-list">
+                        <div class="alert-item alert-low">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Light Rain Expected</strong>
+                                <small>2 hours from now</small>
+                            </div>
+                        </div>
+                        <div class="alert-item alert-medium">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>
+                                <strong>Moderate Haze Alert</strong>
+                                <small>API: 85 - Unhealthy for sensitive groups</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Reports Submitted</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Alerts Received</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Days Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bullhorn"></i> Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="report-weather.html" class="btn-action">
+                            <i class="fas fa-plus-circle"></i> New Report
+                        </a>
+                        <a href="weather-gallery.html" class="btn-action">
+                            <i class="fas fa-images"></i> View Gallery
+                        </a>
+                        <a href="premium.html" class="btn-action premium">
+                            <i class="fas fa-crown"></i> Go Premium
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Reports -->
+            <div class="dashboard-section">
+                <h3><i class="fas fa-history"></i> Recent Weather Reports</h3>
+                <div class="reports-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Condition</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body">
+                            <!-- Reports will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Premium Features Locked -->
+            <div class="dashboard-card premium-card">
+                <div class="premium-content">
+                    <i class="fas fa-lock"></i>
+                    <div>
+                        <h3>Premium Features Locked</h3>
+                        <p>Upgrade to Premium to access advanced weather data, priority alerts, and unlimited reports.</p>
+                    </div>
+                    <a href="premium.html" class="btn-primary">
+                        <i class="fas fa-crown"></i> Upgrade Now
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 SafeWeather User Dashboard</p>
+            <button class="print-btn" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Dashboard
+            </button>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/weather.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('userRole') !== 'user') {
+            alert('Please login first!');
+            window.location.href = 'login.html';
+        }
+        
+        // Display user email
+        document.getElementById('user-email').textContent = localStorage.getItem('userEmail') || 'user@demo.com';
+        
+        // Logout function
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+        
+        // Load weather data
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadWeatherData === 'function') {
+                loadWeatherData('Kuala Lumpur');
+            }
+            
+            // Load sample reports
+            loadUserReports();
+        });
+        
+        function loadUserReports() {
+            const reports = [
+                { date: '2024-03-15', location: 'Kuala Lumpur', condition: 'Heavy Rain', status: 'Approved' },
+                { date: '2024-03-14', location: 'Petaling Jaya', condition: 'Haze', status: 'Pending' },
+                { date: '2024-03-13', location: 'Shah Alam', condition: 'Thunderstorm', status: 'Approved' },
+                { date: '2024-03-12', location: 'Klang', condition: 'Light Rain', status: 'Approved' },
+                { date: '2024-03-11', location: 'Subang Jaya', condition: 'Clear Sky', status: 'Approved' }
+            ];
+            
+            const tbody = document.getElementById('reports-table-body');
+            tbody.innerHTML = '';
+            
+            reports.forEach(report => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${report.date}</td>
+                    <td>${report.location}</td>
+                    <td><span class="condition-badge ${report.condition.toLowerCase().replace(' ', '-')}">${report.condition}</span></td>
+                    <td><span class="status-badge ${report.status.toLowerCase()}">${report.status}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function refreshWeather() {
+            if (typeof loadWeatherData === 'function') {
+                loadWeatherData('Kuala Lumpur');
+                alert('Weather data refreshed!');
+            }
+        }
+    </script>
+</body>
+</html>

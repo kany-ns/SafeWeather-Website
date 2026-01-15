@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Premium - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather Premium</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="user-dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="premium-container">
+        <div class="premium-hero">
+            <h1><i class="fas fa-crown"></i> Upgrade to SafeWeather Premium</h1>
+            <p>Unlock advanced features and get the most out of your weather safety experience</p>
+        </div>
+        
+        <div class="comparison-section">
+            <h2>Free vs Premium Features</h2>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Free</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Weather Reports</td>
+                            <td><i class="fas fa-times text-danger"></i> 2 reports/month</td>
+                            <td><i class="fas fa-check text-success"></i> Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Weather Alerts</td>
+                            <td><i class="fas fa-check text-success"></i> Basic</td>
+                            <td><i class="fas fa-check text-success"></i> Priority + SMS</td>
+                        </tr>
+                        <tr>
+                            <td>Historical Data</td>
+                            <td><i class="fas fa-times text-danger"></i> Not available</td>
+                            <td><i class="fas fa-check text-success"></i> 5 years history</td>
+                        </tr>
+                        <tr>
+                            <td>Advanced Analytics</td>
+                            <td><i class="fas fa-times text-danger"></i> Not available</td>
+                            <td><i class="fas fa-check text-success"></i> Full access</td>
+                        </tr>
+                        <tr>
+                            <td>Ad-free Experience</td>
+                            <td><i class="fas fa-times text-danger"></i> Shows ads</td>
+                            <td><i class="fas fa-check text-success"></i> No ads</td>
+                        </tr>
+                        <tr>
+                            <td>Priority Support</td>
+                            <td><i class="fas fa-times text-danger"></i> Standard</td>
+                            <td><i class="fas fa-check text-success"></i> 24/7 Priority</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="pricing-section">
+            <h2>Choose Your Premium Plan</h2>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Monthly</h3>
+                        <div class="price">RM 9.99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> All Premium Features</li>
+                        <li><i class="fas fa-check"></i> Cancel anytime</li>
+                        <li><i class="fas fa-check"></i> Billed monthly</li>
+                    </ul>
+                    <button class="btn-primary pricing-btn" data-plan="monthly">
+                        Choose Monthly
+                    </button>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="pricing-header">
+                        <h3>Yearly</h3>
+                        <div class="price">RM 99.99<span>/year</span></div>
+                        <div class="price-note">Save 16% compared to monthly</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> All Premium Features</li>
+                        <li><i class="fas fa-check"></i> 2 months free</li>
+                        <li><i class="fas fa-check"></i> Billed annually</li>
+                    </ul>
+                    <button class="btn-primary pricing-btn" data-plan="yearly">
+                        Choose Yearly
+                    </button>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Lifetime</h3>
+                        <div class="price">RM 499<span>/once</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> All Premium Features</li>
+                        <li><i class="fas fa-check"></i> One-time payment</li>
+                        <li><i class="fas fa-check"></i> Updates included</li>
+                    </ul>
+                    <button class="btn-primary pricing-btn" data-plan="lifetime">
+                        Choose Lifetime
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-section hidden" id="payment-section">
+            <h2>Complete Your Payment</h2>
+            
+            <div class="payment-container">
+                <div class="payment-methods">
+                    <h3>Select Payment Method</h3>
+                    <div class="method-options">
+                        <label class="method-option">
+                            <input type="radio" name="payment-method" value="credit-card" checked>
+                            <i class="fas fa-credit-card"></i>
+                            <span>Credit/Debit Card</span>
+                        </label>
+                        <label class="method-option">
+                            <input type="radio" name="payment-method" value="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                        </label>
+                        <label class="method-option">
+                            <input type="radio" name="payment-method" value="tng">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Touch 'n Go</span>
+                        </label>
+                    </div>
+                    
+                    <div class="payment-form">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Name on Card</label>
+                            <input type="text" placeholder="John Doe">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span>Plan:</span>
+                            <span id="selected-plan">Monthly</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Price:</span>
+                            <span id="selected-price">RM 9.99</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax:</span>
+                            <span>RM 0.60</span>
+                        </div>
+                        <hr>
+                        <div class="summary-item total">
+                            <span>Total:</span>
+                            <span id="total-price">RM 10.59</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <button class="btn-primary" id="confirm-payment">
+                            <i class="fas fa-lock"></i> Pay Now
+                        </button>
+                        <button class="btn-secondary" id="cancel-payment">
+                            Cancel
+                        </button>
+                    </div>
+                    
+                    <div class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your payment is secure and encrypted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-section">
+            <h2>What Our Premium Users Say</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "As a school bus driver, Premium alerts have been a game-changer for route planning!"
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Ali Ahmad</strong>
+                        <span>Bus Driver, 2 years with Premium</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "The historical weather data helped me prepare for monsoon season perfectly."
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Siti Sarah</strong>
+                        <span>Parent, 1 year with Premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script>
+        // Pricing plan selection
+        const pricingBtns = document.querySelectorAll('.pricing-btn');
+        const paymentSection = document.getElementById('payment-section');
+        
+        pricingBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const plan = this.getAttribute('data-plan');
+                let planName, price, total;
+                
+                switch(plan) {
+                    case 'monthly':
+                        planName = 'Monthly Plan';
+                        price = 9.99;
+                        total = 10.59;
+                        break;
+                    case 'yearly':
+                        planName = 'Yearly Plan';
+                        price = 99.99;
+                        total = 100.59;
+                        break;
+                    case 'lifetime':
+                        planName = 'Lifetime Plan';
+                        price = 499;
+                        total = 499.60;
+                        break;
+                }
+                
+                // Update payment summary
+                document.getElementById('selected-plan').textContent = planName;
+                document.getElementById('selected-price').textContent = `RM ${price.toFixed(2)}`;
+                document.getElementById('total-price').textContent = `RM ${total.toFixed(2)}`;
+                
+                // Show payment section
+                document.querySelector('.pricing-section').classList.add('hidden');
+                paymentSection.classList.remove('hidden');
+                
+                // Scroll to payment section
+                paymentSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Cancel payment
+        document.getElementById('cancel-payment').addEventListener('click', function() {
+            paymentSection.classList.add('hidden');
+            document.querySelector('.pricing-section').classList.remove('hidden');
+        });
+        
+        // Confirm payment
+        document.getElementById('confirm-payment').addEventListener('click', function() {
+            // Demo payment processing
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (!userEmail) {
+                alert('Please login to complete payment!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // In real app, this would process actual payment
+            alert('Payment processed successfully! Your account has been upgraded to Premium.');
+            
+            // Update user to premium status
+            localStorage.setItem('userPlan', 'premium');
+            localStorage.setItem('premiumUntil', getPremiumExpiryDate());
+            
+            // Redirect to dashboard
+            window.location.href = 'user-dashboard.html';
+        });
+        
+        function getPremiumExpiryDate() {
+            const date = new Date();
+            date.setFullYear(date.getFullYear() + 1); // 1 year from now
+            return date.toISOString();
+        }
+        
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

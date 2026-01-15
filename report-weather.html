@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Weather - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>Report Weather</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="user-dashboard.html">Dashboard</a>
+                    <a href="weather-gallery.html">Gallery</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="report-container">
+        <div class="report-header">
+            <h1><i class="fas fa-cloud-rain"></i> Submit Weather Report</h1>
+            <p>Help others by reporting current weather conditions in your area.</p>
+        </div>
+        
+        <div class="report-form-container">
+            <form id="weather-report-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="report-location">
+                            <i class="fas fa-map-marker-alt"></i> Location
+                        </label>
+                        <input type="text" id="report-location" placeholder="Enter your location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="report-date">
+                            <i class="fas fa-calendar-alt"></i> Date & Time
+                        </label>
+                        <input type="datetime-local" id="report-date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weather-condition">
+                        <i class="fas fa-cloud"></i> Weather Condition
+                    </label>
+                    <select id="weather-condition" required>
+                        <option value="">Select condition</option>
+                        <option value="sunny">Sunny/Clear</option>
+                        <option value="cloudy">Cloudy</option>
+                        <option value="rain">Rain</option>
+                        <option value="heavy-rain">Heavy Rain</option>
+                        <option value="thunderstorm">Thunderstorm</option>
+                        <option value="haze">Haze</option>
+                        <option value="fog">Fog/Mist</option>
+                        <option value="windy">Windy</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="temperature">
+                        <i class="fas fa-thermometer-half"></i> Temperature (°C)
+                    </label>
+                    <input type="number" id="temperature" placeholder="e.g., 28" min="-10" max="50" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="report-description">
+                        <i class="fas fa-comment-alt"></i> Description
+                    </label>
+                    <textarea id="report-description" rows="4" placeholder="Describe the weather conditions in detail..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-images"></i> Upload Photos (Optional)
+                    </label>
+                    <div class="file-upload">
+                        <input type="file" id="weather-photos" accept="image/*" multiple>
+                        <label for="weather-photos" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Choose files</span>
+                        </label>
+                        <div id="file-names"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="severity">
+                        <i class="fas fa-exclamation-triangle"></i> Severity Level
+                    </label>
+                    <div class="severity-options">
+                        <label class="severity-option">
+                            <input type="radio" name="severity" value="low" checked>
+                            <span class="severity-dot low"></span>
+                            <span>Low (Normal)</span>
+                        </label>
+                        <label class="severity-option">
+                            <input type="radio" name="severity" value="medium">
+                            <span class="severity-dot medium"></span>
+                            <span>Medium (Be Cautious)</span>
+                        </label>
+                        <label class="severity-option">
+                            <input type="radio" name="severity" value="high">
+                            <span class="severity-dot high"></span>
+                            <span>High (Take Action)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                    <button type="button" class="btn-secondary" id="preview-report">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <a href="user-dashboard.html" class="btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+            
+            <div class="report-preview hidden" id="report-preview">
+                <h3>Report Preview</h3>
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <h4 id="preview-location">Location</h4>
+                        <span class="preview-date" id="preview-date">Date</span>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-condition">
+                            <i class="fas fa-cloud"></i>
+                            <span id="preview-condition">Condition</span>
+                        </div>
+                        <div class="preview-temp">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span id="preview-temp">--</span>°C
+                        </div>
+                        <div class="preview-description">
+                            <p id="preview-description">Description will appear here...</p>
+                        </div>
+                        <div class="preview-severity">
+                            Severity: <span id="preview-severity">Low</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-secondary" id="close-preview">
+                    <i class="fas fa-edit"></i> Back to Editing
+                </button>
+            </div>
+        </div>
+        
+        <div class="report-guidelines">
+            <h3><i class="fas fa-info-circle"></i> Reporting Guidelines</h3>
+            <ul>
+                <li>Be accurate and truthful in your reports</li>
+                <li>Include specific location details</li>
+                <li>Take clear photos if possible</li>
+                <li>Use appropriate severity levels</li>
+                <li>Reports will be reviewed by administrators</li>
+                <li>False reports may lead to account suspension</li>
+            </ul>
+            
+            <div class="premium-note">
+                <i class="fas fa-crown"></i>
+                <div>
+                    <h4>Premium Feature</h4>
+                    <p>Upgrade to Premium to submit unlimited reports and get priority review!</p>
+                    <a href="premium.html" class="btn-small">Upgrade Now</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script>
+        // Set current date/time as default
+        document.getElementById('report-date').value = new Date().toISOString().slice(0, 16);
+        
+        // File upload display
+        document.getElementById('weather-photos').addEventListener('change', function(e) {
+            const fileNames = document.getElementById('file-names');
+            const files = e.target.files;
+            
+            if (files.length > 0) {
+                let names = [];
+                for (let i = 0; i < Math.min(files.length, 3); i++) {
+                    names.push(files[i].name);
+                }
+                
+                if (files.length > 3) {
+                    names.push(`... and ${files.length - 3} more`);
+                }
+                
+                fileNames.innerHTML = `<small>Selected: ${names.join(', ')}</small>`;
+            } else {
+                fileNames.innerHTML = '';
+            }
+        });
+        
+        // Preview functionality
+        document.getElementById('preview-report').addEventListener('click', function() {
+            const location = document.getElementById('report-location').value || 'Not specified';
+            const date = document.getElementById('report-date').value || new Date().toISOString().slice(0, 16);
+            const condition = document.getElementById('weather-condition').value || 'Not specified';
+            const temp = document.getElementById('temperature').value || '--';
+            const description = document.getElementById('report-description').value || 'No description provided.';
+            const severity = document.querySelector('input[name="severity"]:checked').value;
+            
+            // Update preview
+            document.getElementById('preview-location').textContent = location;
+            document.getElementById('preview-date').textContent = new Date(date).toLocaleString();
+            document.getElementById('preview-condition').textContent = condition.replace('-', ' ').toUpperCase();
+            document.getElementById('preview-temp').textContent = temp;
+            document.getElementById('preview-description').textContent = description;
+            document.getElementById('preview-severity').textContent = severity.toUpperCase();
+            
+            // Show preview
+            document.getElementById('weather-report-form').classList.add('hidden');
+            document.getElementById('report-preview').classList.remove('hidden');
+        });
+        
+        document.getElementById('close-preview').addEventListener('click', function() {
+            document.getElementById('weather-report-form').classList.remove('hidden');
+            document.getElementById('report-preview').classList.add('hidden');
+        });
+        
+        // Form submission
+        document.getElementById('weather-report-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if user is logged in
+            if (!localStorage.getItem('isLoggedIn')) {
+                alert('Please login to submit a report!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Check if free user has reached limit (demo: 2 reports)
+            const reportCount = localStorage.getItem('reportCount') || 0;
+            const userRole = localStorage.getItem('userRole');
+            
+            if (userRole === 'user' && reportCount >= 2) {
+                alert('Free users can only submit 2 reports. Upgrade to Premium for unlimited reports!');
+                window.location.href = 'premium.html';
+                return;
+            }
+            
+            // Get form data
+            const reportData = {
+                id: Date.now(),
+                location: document.getElementById('report-location').value,
+                date: document.getElementById('report-date').value,
+                condition: document.getElementById('weather-condition').value,
+                temperature: document.getElementById('temperature').value,
+                description: document.getElementById('report-description').value,
+                severity: document.querySelector('input[name="severity"]:checked').value,
+                user: localStorage.getItem('userEmail') || 'anonymous',
+                status: 'pending',
+                timestamp: new Date().toISOString()
+            };
+            
+            // Save to localStorage (in real app, send to backend)
+            let reports = JSON.parse(localStorage.getItem('weatherReports') || '[]');
+            reports.push(reportData);
+            localStorage.setItem('weatherReports', JSON.stringify(reports));
+            
+            // Update report count for free users
+            if (userRole === 'user') {
+                localStorage.setItem('reportCount', parseInt(reportCount) + 1);
+            }
+            
+            alert('Report submitted successfully! It will be reviewed by administrators.');
+            window.location.href = 'user-dashboard.html';
+        });
+        
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

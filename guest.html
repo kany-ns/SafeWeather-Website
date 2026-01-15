@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather Guest Dashboard</h1>
+            </div>
+            
+            <div class="nav-controls">
+                <button id="theme-toggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ms">Bahasa Malaysia</option>
+                </select>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="guest.html" class="active">Weather</a>
+                    <a href="weather-gallery.html">Gallery</a>
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="guest-container">
+        <div class="guest-header">
+            <h1><i class="fas fa-cloud-sun"></i> Public Weather Dashboard</h1>
+            <p>View real-time weather information. <a href="login.html">Login</a> or <a href="register.html">register</a> to submit reports and access more features.</p>
+        </div>
+        
+        <div class="weather-search">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="city-search" placeholder="Search for a city...">
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="popular-cities">
+                <span>Popular: </span>
+                <button class="city-btn" data-city="Kuala Lumpur">Kuala Lumpur</button>
+                <button class="city-btn" data-city="Penang">Penang</button>
+                <button class="city-btn" data-city="Johor Bahru">Johor Bahru</button>
+                <button class="city-btn" data-city="Kota Kinabalu">Kota Kinabalu</button>
+            </div>
+        </div>
+        
+        <div class="guest-weather-grid">
+            <div class="main-weather-card">
+                <h2>Current Weather</h2>
+                <div class="current-weather-large" id="guest-current-weather">
+                    Loading weather data...
+                </div>
+            </div>
+            
+            <div class="weather-details">
+                <h3>Weather Details</h3>
+                <div class="details-grid" id="weather-details">
+                    <!-- Details loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="air-quality">
+                <h3><i class="fas fa-wind"></i> Air Quality Index</h3>
+                <div class="aqi-meter">
+                    <div class="aqi-scale">
+                        <div class="aqi-level good">Good</div>
+                        <div class="aqi-level moderate">Moderate</div>
+                        <div class="aqi-level unhealthy">Unhealthy</div>
+                        <div class="aqi-level very-unhealthy">Very Unhealthy</div>
+                        <div class="aqi-level hazardous">Hazardous</div>
+                    </div>
+                    <div class="aqi-pointer" id="aqi-pointer"></div>
+                </div>
+                <div class="aqi-value" id="aqi-value">--</div>
+                <div class="aqi-advice" id="aqi-advice"></div>
+            </div>
+            
+            <div class="weather-alerts">
+                <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+                <div class="alerts-list" id="guest-alerts">
+                    <div class="alert-item alert-low">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Guest Mode Limited</strong>
+                            <small>Login for personalized alerts and reports</small>
+                        </div>
+                    </div>
+                </div>
+                <a href="login.html" class="btn-secondary">Login for More Alerts</a>
+            </div>
+        </div>
+        
+        <div class="guest-features">
+            <h2>Features Available After Registration</h2>
+            <div class="features-grid">
+                <div class="feature-locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Weather Reports</h3>
+                    <p>Submit and track weather conditions</p>
+                </div>
+                <div class="feature-locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Personalized Alerts</h3>
+                    <p>Get alerts for your specific locations</p>
+                </div>
+                <div class="feature-locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Report History</h3>
+                    <p>View and manage your past reports</p>
+                </div>
+                <div class="feature-locked">
+                    <i class="fas fa-lock"></i>
+                    <h3>Advanced Analytics</h3>
+                    <p>Detailed weather insights and trends</p>
+                </div>
+            </div>
+            <div class="register-cta">
+                <h3>Ready for more features?</h3>
+                <p>Create a free account to unlock full functionality</p>
+                <a href="register.html" class="btn-primary">Create Free Account</a>
+                <a href="premium.html" class="btn-secondary">View Premium Features</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/weather.js"></script>
+    <script>
+        // Load default weather
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWeatherData('Kuala Lumpur');
+            updateWeatherDetails();
+        });
+        
+        // Search functionality
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const city = document.getElementById('city-search').value.trim();
+            if (city) {
+                loadWeatherData(city);
+            }
+        });
+        
+        document.getElementById('city-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const city = this.value.trim();
+                if (city) {
+                    loadWeatherData(city);
+                }
+            }
+        });
+        
+        // Popular city buttons
+        document.querySelectorAll('.city-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const city = this.getAttribute('data-city');
+                document.getElementById('city-search').value = city;
+                loadWeatherData(city);
+            });
+        });
+        
+        function updateWeatherDetails() {
+            // Demo weather details
+            const details = [
+                { icon: 'fa-temperature-high', label: 'Feels Like', value: '32°C' },
+                { icon: 'fa-tint', label: 'Humidity', value: '78%' },
+                { icon: 'fa-wind', label: 'Wind Speed', value: '12 km/h' },
+                { icon: 'fa-compass', label: 'Wind Direction', value: 'NE' },
+                { icon: 'fa-eye', label: 'Visibility', value: '10 km' },
+                { icon: 'fa-tachometer-alt', label: 'Pressure', value: '1013 hPa' }
+            ];
+            
+            const container = document.getElementById('weather-details');
+            container.innerHTML = '';
+            
+            details.forEach(detail => {
+                const div = document.createElement('div');
+                div.className = 'detail-item';
+                div.innerHTML = `
+                    <i class="fas ${detail.icon}"></i>
+                    <div>
+                        <div class="detail-label">${detail.label}</div>
+                        <div class="detail-value">${detail.value}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            // Update AQI (demo)
+            document.getElementById('aqi-value').textContent = 'PM2.5: 65 | Moderate';
+            document.getElementById('aqi-advice').textContent = 'Air quality is acceptable. Sensitive groups should consider reducing prolonged outdoor exertion.';
+            document.getElementById('aqi-pointer').style.left = '30%';
+        }
+    </script>
+</body>
+</html>

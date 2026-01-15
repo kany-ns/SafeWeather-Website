@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SafeWeather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <h1>SafeWeather Login</h1>
+                <p>Access your weather dashboard</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <button type="button" class="show-password" id="show-password-btn">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">
+                        <i class="fas fa-user-tag"></i> Login As
+                    </label>
+                    <select id="role">
+                        <option value="user">Regular User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="auth-links">
+                    <a href="register.html">Don't have an account? Register</a>
+                    <a href="index.html">Back to Home</a>
+                </div>
+            </form>
+            
+            <div class="auth-guest">
+                <p>Just want to check weather?</p>
+                <a href="guest.html" class="btn-secondary">
+                    <i class="fas fa-user-clock"></i> Continue as Guest
+                </a>
+            </div>
+        </div>
+        
+        <div class="auth-info">
+            <h2>Different Access Levels</h2>
+            <div class="role-info">
+                <div class="role-card">
+                    <h3><i class="fas fa-user"></i> Regular User</h3>
+                    <p>Can submit weather reports, view history, and access basic features.</p>
+                    <p><strong>Demo:</strong> user@demo.com / user123</p>
+                </div>
+                
+                <div class="role-card">
+                    <h3><i class="fas fa-user-shield"></i> Administrator</h3>
+                    <p>Can manage users, approve reports, and access admin dashboard.</p>
+                    <p><strong>Demo:</strong> admin@demo.com / admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            // Demo authentication (in real app, this would connect to backend)
+            if ((email === "admin@demo.com" && password === "admin123" && role === "admin") ||
+                (email === "user@demo.com" && password === "user123" && role === "user")) {
+                
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userRole', role);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                alert('Login successful! Redirecting...');
+                
+                if (role === 'admin') {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'user-dashboard.html';
+                }
+            } else {
+                alert('Invalid credentials! Try: user@demo.com / user123 or admin@demo.com / admin123');
+            }
+        });
+        
+        // Show password toggle
+        document.getElementById('show-password-btn').addEventListener('click', function() {
+            const passwordField = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+    </script>
+</body>
+</html>
